@@ -255,6 +255,7 @@ Options, the automatic retry job, and troubleshooting:
 | [NAS cold tier](docs/nas-cold-tier.md) | Keep recent logs on local disk and older logs on a NAS: design, set-up, operations |
 | [Onboarding](docs/onboarding.md) | Automated and manual log-source onboarding (rsyslog + omkafka) |
 | [Log sources and Kafka topics](docs/sources-and-topics.md) | One name per source, the per-source topics, first setup / onboarding / new parser flows, partitions |
+| [Migration and backup](docs/migration.md) | Back up configuration, migrate to a new server, restore from backup |
 | [Architecture](docs/architecture.md) | Services, TLS/certificates, ports, volumes, Logstash pipeline |
 | [Kafka Admin](docs/kafka-admin.md) | Source topics, list/describe/watch/count/lag cheat sheet |
 | [Roadmap](docs/roadmap.md) | Planned deployment work |

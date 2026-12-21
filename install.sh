@@ -3,6 +3,38 @@ set -e
 
 echo "[+] TLSOC One-Click Installer"
 
+# ---- Flags ----
+RESTORE_FROM=""
+for arg in "$@"; do
+  case "$arg" in
+    --restore-from=*) RESTORE_FROM="${arg#--restore-from=}" ;;
+    --help|-h)
+      echo "Usage: sudo ./install.sh [--restore-from=BACKUP_DIR]"
+      echo ""
+      echo "Options:"
+      echo "  --restore-from=DIR  Restore configuration from a backup before installing."
+      echo "                      The backup is created by backup-config.sh. This imports"
+      echo "                      .env, Logstash pipeline, Kafka topics, and compose files"
+      echo "                      before the stack starts, then loads Kibana dashboards and"
+      echo "                      Elasticsearch config after services are healthy."
+      echo "  --help              Show this help"
+      exit 0
+      ;;
+  esac
+done
+
+# ---- Restore from backup (pre-install phase) ----
+if [ -n "$RESTORE_FROM" ]; then
+  if [ -f ./restore-config.sh ]; then
+    echo "[+] Restoring configuration from $RESTORE_FROM"
+    chmod +x ./restore-config.sh
+    ./restore-config.sh "$RESTORE_FROM" --pre-install
+    echo ""
+  else
+    echo "[!] restore-config.sh not found — skipping restore"
+  fi
+fi
+
 # ---- Prereq checks ----
 command -v docker >/dev/null || { echo "Docker missing"; exit 1; }
 command -v docker compose >/dev/null || { echo "Docker Compose missing"; exit 1; }
@@ -202,6 +234,12 @@ chmod +x kafka/setup-topics.sh
 # schedules automatic retries (as root) - or tells you the one command to run.
 chmod +x dashboards.sh monitoring/*.sh monitoring/tlsoc_health_collector.py elasticsearch/*.py
 ./dashboards.sh --from-install --wait 300 || true
+
+# ---- Restore from backup (post-install phase: Kibana + ES config) ----
+if [ -n "$RESTORE_FROM" ] && [ -f ./restore-config.sh ]; then
+  echo "[+] Importing Kibana dashboards and Elasticsearch config from backup"
+  ./restore-config.sh "$RESTORE_FROM" --only=kibana,elasticsearch
+fi
 
 echo "--------------------------------------"
 echo " Kibana:   https://$HOST_IP:$(get_env KIBANA_PORT | grep . || echo 5601)"

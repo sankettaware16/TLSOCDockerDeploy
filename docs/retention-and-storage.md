@@ -415,7 +415,7 @@ disk failure, take Elasticsearch **snapshots** to storage that is not this
 disk (a mounted share or an S3-compatible bucket) with a snapshot lifecycle
 policy, and keep them for as long as your rules require. Setting this up depends
 on your storage, so it is not automated here; see Elastic's
-[snapshot and restore documentation](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/snapshot-restore.html).
+[snapshot and restore documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/snapshot-restore.html).
 Take a snapshot before shortening retention.
 
 ## When the disk fills up

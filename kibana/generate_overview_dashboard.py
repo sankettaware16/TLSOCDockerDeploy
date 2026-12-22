@@ -2,7 +2,7 @@
 """
 Generates kibana/saved_objects/tlsoc_overview_dashboard.ndjson
 ==============================================================
-"TLSOC - SOC Overview" landing dashboard for Kibana 8.19.x.
+"TLSOC - SOC Overview" landing dashboard for Kibana 9.x.
 
 Panels are driven by four data views (created by the same file):
 

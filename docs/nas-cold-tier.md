@@ -298,7 +298,7 @@ the two disks.
 
 ## What was tested
 
-On a workstation, Elasticsearch 8.13.4, with a local folder standing in for
+On a workstation, Elasticsearch 9.6.0, with a local folder standing in for
 the NAS and small heaps:
 
 | Test | Result |
@@ -315,7 +315,7 @@ the NAS and small heaps:
 | `retention_report.py` | Printed separate local and NAS budgets |
 
 Not tested: the new `install.sh` block end to end (syntax-checked only),
-Elastic 8.19.12, a real iSCSI or NFS mount, production data volumes, and the
+Elastic 9.6.0, a real iSCSI or NFS mount, production data volumes, and the
 [Turning it off](#turning-it-off) steps.
 
 ## Known limits

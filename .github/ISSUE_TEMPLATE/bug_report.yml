@@ -41,7 +41,7 @@ body:
     attributes:
       label: Environment
       description: Ubuntu version, Docker/Compose versions, `ELASTIC_VERSION`, fresh VM or existing system.
-      placeholder: Ubuntu 22.04, Docker 27.x, Compose v2.25, ELASTIC_VERSION=8.19.12, fresh VM
+      placeholder: Ubuntu 22.04, Docker 27.x, Compose v2.25, ELASTIC_VERSION=9.6.0, fresh VM
     validations:
       required: true
   - type: textarea

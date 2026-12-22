@@ -12,7 +12,7 @@
   <a href="https://github.com/sankettaware16/tlsoc"><img src="https://img.shields.io/badge/TLSOC-Ecosystem-4a6edb" alt="TLSOC Ecosystem"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"/></a>
   <img src="https://img.shields.io/badge/docker-compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose"/>
-  <img src="https://img.shields.io/badge/elastic%20stack-8.x-005571?logo=elastic" alt="Elastic Stack 8.x"/>
+  <img src="https://img.shields.io/badge/elastic%20stack-9.x-005571?logo=elastic" alt="Elastic Stack 9.x"/>
   <img src="https://img.shields.io/badge/ubuntu-20.04%20%7C%2022.04%20%7C%2024.04-E95420?logo=ubuntu&logoColor=white" alt="Ubuntu"/>
 </p>
 
@@ -256,6 +256,7 @@ Options, the automatic retry job, and troubleshooting:
 | [Onboarding](docs/onboarding.md) | Automated and manual log-source onboarding (rsyslog + omkafka) |
 | [Log sources and Kafka topics](docs/sources-and-topics.md) | One name per source, the per-source topics, first setup / onboarding / new parser flows, partitions |
 | [Architecture](docs/architecture.md) | Services, TLS/certificates, ports, volumes, Logstash pipeline |
+| [Upgrading](docs/upgrading.md) | Major-version upgrades (8.x → 9.x), Logstash SSL changes, licensing |
 | [Kafka Admin](docs/kafka-admin.md) | Source topics, list/describe/watch/count/lag cheat sheet |
 | [Roadmap](docs/roadmap.md) | Planned deployment work |
 
